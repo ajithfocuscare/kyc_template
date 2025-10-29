@@ -1,0 +1,665 @@
+<!Doctype html>
+<html>
+<head>
+   <meta charset="utf-8"> 
+   <meta name="viewport" content="width=device-width, initial-scale=1"> 
+   <title>KYC Upload</title>
+   <script src="js/jquery-3.7.1.min.js"></script>
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link href="https://example.com/path/to/latoweb/font.css" rel="stylesheet">
+   <link href="css/bootstrap.min.css" rel="stylesheet">
+   <link href="css/style.css" rel="stylesheet">
+   <script src="js/bootstrap.bundle.min.js"></script>
+   
+	
+</head>
+  
+<body>
+<header class="kyc-header">
+  <div class="d-flex justify-content-between align-items-center p-2 ps-4 pe-4" style="height:65px;">
+    <div class="d-flex align-items-center">
+      <!-- Step Toggle (Mobile Only) -->
+      <div class="step-toggle-wrapper me-2">
+        <button class="step-toggle-btn" id="toggleStepMenu">☰</button>
+      </div>
+	  <!--  <h4 class="ps-2 m-0">KYC Platform</h4> -->
+	  <div class="app-logo">
+		   <a href="#"><img src="images/emudhra-logo.png"></a>
+		   <div class="logo-content p-3" style="display:none;">
+        	<p>Instigo DIY</p>
+			<!-- <a href="#"><img src="images/emudhra-logo.png"></a> -->
+		</div>
+	     </div>
+   </div>
+   <div class="app-logo">
+		   <a href="#"><img src="images/emlogo.svg"></a>
+		   <div class="logo-content p-3" style="display:none;">
+        	<p>Instigo DIY</p>
+			<!-- <a href="#"><img src="images/emudhra-logo.png"></a> -->
+		</div>
+	     </div>
+   
+  </div>
+</header>
+
+<div class="container-fluid p-3" id="land_1">
+   <div class="row col-12 d-flex p-3">
+       <div class="col-12 col-md-6 col-xl-6 left-section d-flex justify-content-center align-items-center">
+     <!-- <img src="images/kyc-img.jpg" alt="Banner" class="img-fluid rounded shadow" style="max-height: 500px;"> -->
+	 <h4 class="intro-text">Select a mode of KYC</h4>
+  </div>
+	 <div class="col-12 col-md-6 col-xl-6 right-section">
+	     <div class="form-section">
+      <!-- <h4 class="mb-4 fw-bold text-center">Welcome to KycSystems</h4> -->
+      <div class="row main-section">
+	  
+	  </div>
+    </div>
+	 </div>
+   </div>
+  <!-- <button class="btn btn-success float-end mt-3" id="submitBtn">Submit</button> -->
+</div> 
+<div class="container-fluid p-5 pt-2" id="land_2" style="display:none;">
+ <div id="mobileStepMenu" class="mobile-step-menu d-md-none">
+  <div class="step-menu-content">
+    <!-- <button class="close-step-menu fw-bold">&times;</button> -->
+    <div class="list-group">
+  <button class="list-group-item list-group-item-action mt-0 mb-3" data-step="0">
+    <i class="fas fa-user me-2"></i> Pan Details
+  </button>
+  <button class="list-group-item list-group-item-action mt-0 mb-3" data-step="1">
+    <i class="fas fa-id-card me-2"></i> Address Details
+  </button>
+  <button class="list-group-item list-group-item-action mt-0 mb-3" data-step="2">
+    <i class="fas fa-university me-2"></i> KRA Details
+  </button>
+  <button class="list-group-item list-group-item-action mt-0 mb-3" data-step="3">
+    <i class="fas fa-user me-2"></i> Bank Details
+  </button>
+  <button class="list-group-item list-group-item-action mt-0 mb-3" data-step="4">
+    <i class="fas fa-id-card me-2"></i> Segment Details
+  </button>
+  <button class="list-group-item list-group-item-action mt-0 mb-3" data-step="5">
+    <i class="fas fa-university me-2"></i> Segment Details
+  </button>
+  <button class="list-group-item list-group-item-action mt-0 mb-3" data-step="5">
+    <i class="fas fa-university me-2"></i> Bank Details
+  </button>
+  <button class="list-group-item list-group-item-action mt-0 mb-3" data-step="5">
+    <i class="fas fa-university me-2"></i> KRA Details
+  </button>
+  <button class="list-group-item list-group-item-action mt-0 mb-3" data-step="5">
+    <i class="fas fa-university me-2"></i> Bank Details
+  </button>
+  <button class="list-group-item list-group-item-action mt-0 mb-3" data-step="5">
+    <i class="fas fa-university me-2"></i> Bank Details
+  </button>
+  
+</div>
+
+  </div>
+</div>
+
+  <!-- Desktop step header -->
+  <!-- <div class="step-header d-none d-md-flex">
+    <div class="active" id="step-indicator-1">Personal Details</div>
+    <div id="step-indicator-2">ID Proof</div>
+    <div id="step-indicator-3">Bank Details</div>
+    <div id="step-indicator-4">Personal Details</div>
+    <div id="step-indicator-5">ID Proof</div>
+    <div id="step-indicator-6">Bank Details</div>
+  </div> -->
+  
+  <div class="horizontal-stepper-wrapper position-relative d-none d-md-flex p-2 align-items-center">
+  <!-- Left Arrow -->
+  <button class="step-arrow step-arrow-left d-none">
+    &#8249;
+  </button>
+
+   <div class="horizontal-stepper-container overflow-hidden flex-grow-1">
+     <div class="horizontal-stepper d-none d-md-flex p-2">
+  <div class="step-item active" data-step="0">
+    <div class="step-circle">1</div>
+    <div class="step-labels">
+      <!-- <div class="step-title">Step 1</div> -->
+      <div class="step-subtitle mt-2">Pan Details</div>
+    </div>
+  </div>
+  <div class="step-item" data-step="1">
+    <div class="step-circle">2</div>
+    <div class="step-labels">
+     <!--  <div class="step-title">Step 2</div> -->
+      <div class="step-subtitle mt-2">Address Details</div>
+    </div>
+  </div>
+  <div class="step-item" data-step="2">
+    <div class="step-circle">3</div>
+    <div class="step-labels">
+      <!-- <div class="step-title">Step 3</div> -->
+      <div class="step-subtitle mt-2">KRA Details</div>
+    </div>
+  </div>
+  <div class="step-item" data-step="3">
+    <div class="step-circle">4</div>
+    <div class="step-labels">
+      <!-- <div class="step-title">Step 4</div> -->
+      <div class="step-subtitle mt-2">Bank Details</div>
+    </div>
+  </div>
+  <div class="step-item" data-step="4">
+    <div class="step-circle">5</div>
+    <div class="step-labels">
+      <!-- <div class="step-title">Step 5</div> -->
+      <div class="step-subtitle mt-2">Segment Details</div>
+    </div>
+  </div>
+  <div class="step-item" data-step="5">
+    <div class="step-circle">6</div>
+    <div class="step-labels">
+      <!-- <div class="step-title">Step 5</div> -->
+      <div class="step-subtitle mt-2">Segment Details</div>
+    </div>
+  </div>
+  <div class="step-item" data-step="6">
+    <div class="step-circle">7</div>
+    <div class="step-labels">
+      <!-- <div class="step-title">Step 4</div> -->
+      <div class="step-subtitle mt-2">Bank Details</div>
+    </div>
+  </div>
+  <div class="step-item" data-step="7">
+    <div class="step-circle">8</div>
+    <div class="step-labels">
+      <div class="step-subtitle mt-2">KRA Details</div>
+    </div>
+  </div>
+  <div class="step-item" data-step="8">
+    <div class="step-circle">9</div>
+    <div class="step-labels">
+      <div class="step-subtitle mt-2">Bank Details</div>
+    </div>
+  </div>
+  <div class="step-item" data-step="9">
+    <div class="step-circle">10</div>
+    <div class="step-labels">
+      <div class="step-subtitle mt-2">KRA Details</div>
+    </div>
+  </div>
+  
+</div>
+   </div>
+  
+
+  <!-- Right Arrow -->
+  <button class="step-arrow step-arrow-right">
+    &#8250;
+  </button>
+</div>
+
+  
+  
+
+  <!-- Step 1 -->
+  <div class="kyc-container active" id="step1">
+    <div class="form-section">
+      <h5 class="mb-3 fw-bold">Aadhaar Info</h5>
+      <form>
+        <div class="row g-3">
+          <div class="col-md-4">
+		     <label class="form-label">Aadhaar Number</label>
+            <input type="text" class="form-control" placeholder="Enter Aadhaar Number">
+          </div>
+          <div class="col-md-4">
+		   <label class="form-label">Mobile Number</label>
+            <input type="tel" class="form-control" placeholder="Enter Mobile Number">
+          </div>
+          <div class="col-md-4">
+		   <label class="form-label">Name</label>
+            <input type="email" class="form-control" placeholder="Enter Name As per Aadhaar">
+          </div>
+		  
+		  <!-- <div class="col-md-4">
+  <label class="form-label">Upload Aadhaar</label>
+  <div class="custom-file-upload">
+    <label for="aadhaarUpload" class="upload-label">Choose File</label>
+    <span id="file-name">No file chosen</span>
+    <input type="file" id="aadhaarUpload" class="form-control-file" accept=".jpg,.jpeg,.png,.pdf">
+  </div>
+</div> -->
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Step 2 -->
+  <div class="kyc-container" id="step2">
+    <div class="form-section">
+      <h5 class="mb-3 fw-bold">Pan Info</h5>
+      <form>
+        <div class="row g-3">
+          <div class="col-md-4">
+		     <div class="upload-document-section section-1 p-3">
+                            <h6>Signature</h6>
+                            <div class="section-desp">Sign on white paper, take a picture and upload. Uploaded image should be properly visible.</div>
+                            <div id="signature-preview_8" class="upload-area d-flex align-items-center justify-content-center my-3 upload-img-preview">
+							    <span class="icon"><i class="fa fa-cloud-upload"></i></span>
+                                <!-- <span class="text-muted">Preview</span> -->
+                                <img id="signature-image_8" src="" class="img-fluid" style="display: none">
+                            </div>
+                            <div><b>Note:-</b> Upload image in .JPEG or .PNG format with less than 64KB.</div>
+                            <div class="d-flex text-center tab-section">
+							 <div>
+							    <button type="button" class="btn btn-orange open-camera-btn me-2 mb-2" data-max-size="64KB" id="click-signature-btn_8">CLICK PICTURE</button>
+							 </div>
+							 
+							 <div>
+							    <button type="button" class="btn btn-orange upload-file-btn mb-2" data-max-size="64KB" id="upload-signature-btn_8">UPLOAD</button>
+							 </div>
+                               
+                                <!-- File input for signature upload -->
+                                <input type="file" id="signature-file-input_8" class="upload-file_8" accept="image/jpeg, image/png" style="display:none;">
+                               
+                            </div>
+                        </div>
+		  </div>
+		  
+		  <div class="col-md-4">
+		     <div class="upload-document-section section-1">
+                            <h6>Photo</h6>
+                            <div class="section-desp">Sign on white paper, take a picture and upload. Uploaded image should be properly visible.</div>
+                            <div id="signature-preview_8" class="upload-area d-flex align-items-center justify-content-center my-3 upload-img-preview">
+							    <span class="icon"><i class="fa fa-cloud-upload"></i></span>
+                                <!-- <span class="text-muted">Preview</span> -->
+                                <img id="signature-image_8" src="" class="img-fluid" style="display: none">
+                            </div>
+                            <div><b>Note:-</b> Upload image in .JPEG or .PNG format with less than 64KB.</div>
+                            <div class="d-flex text-center tab-section">
+							 <div>
+							    <button type="button" class="btn btn-orange open-camera-btn me-2 mb-2" data-max-size="64KB" id="click-signature-btn_8">CLICK PICTURE</button>
+							 </div>
+							 
+							 <div>
+							    <button type="button" class="btn btn-orange upload-file-btn mb-2" data-max-size="64KB" id="upload-signature-btn_8">UPLOAD</button>
+							 </div>
+                               
+                                <!-- File input for signature upload -->
+                                <input type="file" id="signature-file-input_8" class="upload-file_8" accept="image/jpeg, image/png" style="display:none;">
+                               
+                            </div>
+                        </div>
+		  </div>
+		  
+		  <div class="col-md-4">
+		     <div class="upload-document-section section-1">
+                            <h6>Pan card</h6>
+                            <div class="section-desp">Sign on white paper, take a picture and upload. Uploaded image should be properly visible.</div>
+                            <div id="signature-preview_8" class="upload-area d-flex align-items-center justify-content-center my-3 upload-img-preview">
+							    <span class="icon"><i class="fa fa-cloud-upload"></i></span>
+                                <!-- <span class="text-muted">Preview</span> -->
+                                <img id="signature-image_8" src="" class="img-fluid" style="display: none">
+                            </div>
+                            <div><b>Note:-</b> Upload image in .JPEG or .PNG format with less than 64KB.</div>
+                            <div class="d-flex text-center tab-section">
+							 <div>
+							    <button type="button" class="btn btn-orange open-camera-btn me-2 mb-2" data-max-size="64KB" id="click-signature-btn_8">CLICK PICTURE</button>
+							 </div>
+							 
+							 <div>
+							    <button type="button" class="btn btn-orange upload-file-btn mb-2" data-max-size="64KB" id="upload-signature-btn_8">UPLOAD</button>
+							 </div>
+                               
+                                <!-- File input for signature upload -->
+                                <input type="file" id="signature-file-input_8" class="upload-file_8" accept="image/jpeg, image/png" style="display:none;">
+                               
+                            </div>
+                        </div>
+		  </div>
+        </div>
+      </form>
+    </div>
+  </div>
+  
+   <div class="kyc-container" id="step3">
+    <div class="form-section">
+      <h5 class="mb-3 fw-bold">Pan Info</h5>
+      <form>
+        <div class="row g-3">
+          <div class="col-md-4">
+		    <label class="form-label">Pan Number</label>
+            <input type="text" class="form-control" placeholder="Enter Pan Number">
+          </div>
+          <div class="col-md-4">
+		   <label class="form-label">Mobile Number</label>
+            <input type="tel" class="form-control" placeholder="Enter Mobile Number">
+          </div>
+          <div class="col-md-4">
+		   <label class="form-label">Name</label>
+            <input type="email" class="form-control" placeholder="Enter Name As per Pan">
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+  
+   <div class="kyc-container" id="step4">
+    <div class="form-section">
+      <h5 class="mb-3 fw-bold">Pan Info</h5>
+      <form>
+        <div class="row g-3">
+          <div class="col-md-4">
+		    <label class="form-label">Pan Number</label>
+            <input type="text" class="form-control" placeholder="Enter Pan Number">
+          </div>
+          <div class="col-md-4">
+		   <label class="form-label">Mobile Number</label>
+            <input type="tel" class="form-control" placeholder="Enter Mobile Number">
+          </div>
+          <div class="col-md-4">
+		   <label class="form-label">Name</label>
+            <input type="email" class="form-control" placeholder="Enter Name As per Pan">
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+  
+   <div class="kyc-container" id="step5">
+    <div class="form-section">
+      <h5 class="mb-3 fw-bold">Pan Info</h5>
+      <form>
+        <div class="row g-3">
+          <div class="col-md-4">
+		    <label class="form-label">Pan Number</label>
+            <input type="text" class="form-control" placeholder="Enter Pan Number">
+          </div>
+          <div class="col-md-4">
+		   <label class="form-label">Mobile Number</label>
+            <input type="tel" class="form-control" placeholder="Enter Mobile Number">
+          </div>
+          <div class="col-md-4">
+		   <label class="form-label">Name</label>
+            <input type="email" class="form-control" placeholder="Enter Name As per Pan">
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+<div class="step-navigation mt-2">
+    <button class="btn btn-secondary" id="prevBtn">Previous</button>
+    <button class="btn btn-success" id="nextBtn">Next</button>
+  </div>
+  
+</div>
+<div class="step-overlay d-none"></div>
+<footer class="kyc-footer">
+  <!-- Buttons -->
+  <!-- <div class="step-navigation">
+    <button class="btn btn-secondary" id="prevBtn">Previous</button>
+    <button class="btn btn-success" id="nextBtn">Next</button>
+  </div> -->
+<div class="footer-section pt-1">
+			   <p class="m-0">©2025 Powered by eMudhra.</p>
+			</div>
+</footer>
+
+<script>
+/*let IndextabTitle = ["DigiLocker","Video Recording"];
+let IndextabIcons = ["fa-solid fa-folder-open", "fa-solid fa-video"];
+
+$.each(IndextabTitle, function(index, title) {
+  const iconClass = IndextabIcons[index];
+
+  const $icon = $('<i></i>').addClass(iconClass).css({ marginRight: '8px' });
+  const $button = $('<button></button>')
+    .addClass('main-button')
+    .attr('data-index', index)
+	.attr('data-title', title)
+    .append($icon)
+    .append(title);
+
+  const $wrapper = $('<div class="col-12"></div>');
+  $wrapper.append($button);
+  $('.main-section').append($wrapper);
+});*/
+/* <div class="tab-card p-3 text-center shadow-sm" data-index="${index}" data-title="${title}" style="background-color: ${bgColor}; cursor: pointer;">*/
+let IndextabTitle = [
+  "KYC via DigiLocker",
+  "Offline KYC using Aadhaar XML",
+  "KYC with Document Upload"
+];
+
+let IndextabImages = [
+  "images/digi-logo.svg", // Update path based on actual location
+  "images/aadhaar.svg",
+  "images/upload-documents.svg"
+];
+
+let IndextabColors = ["#f8d7da", "#d4edda"]; // Optional: pastel background colors
+
+$.each(IndextabTitle, function(index, title) {
+  const imageSrc = IndextabImages[index];
+  const bgColor = IndextabColors[index];
+
+  const $card = $(`
+    <div class="col-6 col-md-4 col-lg-3 my-3">
+      <div class="tab-card p-2 text-center shadow-sm" data-index="${index}" data-title="${title}" style="cursor: pointer;">
+        <div class="tab-icon mb-3">
+          <img id="img_${index}" src="${imageSrc}" alt="${title}" style="width:100%" />
+        </div>
+        <div class="tab-title fw-bold">${title}</div>
+      </div>
+    </div>
+  `);
+
+  $('.main-section').append($card);
+});
+
+
+$(document).on('click', '.tab-card', function () {
+  const title = $(this).data('title');
+  $('body').addClass('steps-area');
+
+  if (title === "KYC via DigiLocker") {
+    $('#land_1').hide();
+    $('#land_2').show();
+  } else if (title === "offline KYC using Aadhaar XML") {
+    $('#land_1').hide();
+    $('#land_3').show();
+  } else if (title === "KYC with Document Uploads") {
+    $('#land_1').hide();
+    $('#land_4').show();
+  }
+});
+
+
+  
+const steps = ['#step1', '#step2', '#step3', '#step4', '#step5', '#step6'];
+const headers = ['#step-indicator-1', '#step-indicator-2', '#step-indicator-3', '#step-indicator-4', '#step-indicator-5', '#step-indicator-6'];
+let currentStep = 0;
+
+function updateSteps() {
+  $('.kyc-container').removeClass('active');
+
+  // Then activate current
+  $(steps[currentStep]).addClass('active');
+  // Show/hide step sections
+  steps.forEach((id, idx) => {
+    $(id).toggleClass('active', idx === currentStep);
+  });
+
+  // Update desktop step header states
+  /*headers.forEach((id, idx) => {
+    $(id).toggleClass('active', idx === currentStep);
+  });*/
+  $('.step-item').each((idx, el) => {
+  $(el).toggleClass('active', idx === currentStep);
+});
+
+  // Prev button visibility
+  $('#prevBtn').css('visibility', currentStep === 0 ? 'hidden' : 'visible');
+
+  // Update next button label
+  $('#nextBtn').text(currentStep === steps.length - 1 ? 'Submit' : 'Next');
+
+  // Auto-scroll desktop header if visible
+  if ($('.step-header').is(':visible')) {
+    setTimeout(scrollToActiveStep, 50);
+  }
+   $('#mobileStepMenu .list-group-item').removeClass('active');
+   $(`#mobileStepMenu .list-group-item[data-step="${currentStep}"]`).addClass('active');
+}
+
+function scrollToActiveStep() {
+  const activeStep = document.querySelector('.step-header .active');
+  if (activeStep) {
+    activeStep.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  }
+}
+
+// Navigation buttons
+$('#nextBtn').on('click', function () {
+  if (currentStep < steps.length - 1) {
+    currentStep++;
+    updateSteps();
+  } else {
+    alert('Form submitted!');
+  }
+});
+
+$('#prevBtn').on('click', function () {
+  if (currentStep > 0) {
+    currentStep--;
+    updateSteps();
+  }
+});
+$('.step-item').each((idx, el) => {
+  const $circle = $(el).find('.step-circle');
+  if (idx < currentStep) {
+    $(el).addClass('completed').removeClass('active');
+    $circle.html('✓');
+  } else if (idx === currentStep) {
+    $(el).addClass('active').removeClass('completed');
+    $circle.text(idx + 1);
+  } else {
+    $(el).removeClass('active completed');
+    $circle.text(idx + 1);
+  }
+});
+ if ($('.horizontal-stepper').is(':visible')) {
+    setTimeout(scrollToActiveStep, 50);
+  }
+
+
+
+// Open sidebar on toggle button click
+$('#toggleStepMenu').on('click', function () {
+    $('#mobileStepMenu').toggleClass('show');
+  $('.step-overlay').toggleClass('show');
+});
+
+// Close sidebar
+function closeStepMenu() {
+  $('#mobileStepMenu').removeClass('show');
+  $('.step-overlay').removeClass('show');
+}
+
+$('.close-step-menu').on('click', closeStepMenu);
+
+// Clicking outside closes it
+$('.step-overlay').on('click', closeStepMenu);
+
+// Clicking a menu item closes it
+$('#mobileStepMenu .list-group-item').on('click', function () {
+  const index = parseInt($(this).data('step'));
+  if (!isNaN(index)) {
+    currentStep = index;
+    updateSteps();
+    closeStepMenu();
+  }
+});
+/*$('#mobileStepMenu .list-group-item').on('click', function () {
+  $('#mobileStepMenu .list-group-item').removeClass('active');
+  $(this).addClass('active');
+});*/
+/*const steps = document.querySelectorAll('.step-item');
+steps.forEach((step, index) => {
+  if (index > 6) step.style.display = 'none';
+});*/
+
+$(document).ready(function () {
+  const $container = $('.horizontal-stepper-container');
+  const $stepper = $('.horizontal-stepper');
+  const $stepItems = $('.step-item');
+  const $leftArrow = $('.step-arrow-left');
+  const $rightArrow = $('.step-arrow-right');
+
+  const maxVisible = 7;
+  let currentIndex = 0;
+
+  const totalSteps = $('.step-item').length;
+const stepWidth = $('.step-item').outerWidth(true); // includes margin
+$('.horizontal-stepper').width(totalSteps * stepWidth); // 🔥 force total width
+
+  // ✅ Update arrow visibility
+  function updateArrows() {
+    if (totalSteps <= maxVisible) {
+      $leftArrow.addClass('d-none');
+      $rightArrow.addClass('d-none');
+    } else {
+      $leftArrow.toggleClass('d-none', currentIndex === 0);
+      $rightArrow.toggleClass('d-none', currentIndex + maxVisible >= totalSteps);
+    }
+  }
+
+  // ✅ Scroll the stepper based on index
+  function scrollStepper() {
+    const scrollAmount = currentIndex * stepWidth;
+    $stepper.css('transform', `translateX(-${scrollAmount}px)`);
+    updateArrows();
+  }
+
+  // ✅ Adjust ::after arrow position
+  function updateConnectorPosition() {
+    const leftValue = totalSteps > maxVisible ? '100%' : '125%';
+
+    // Use a CSS class instead (preferred)
+    if (totalSteps > maxVisible) {
+      $stepper.addClass('arrow-tight');
+    } else {
+      $stepper.removeClass('arrow-tight');
+    }
+  }
+
+  // ✅ Arrow click events
+  $rightArrow.on('click', function () {
+    if (currentIndex + maxVisible < totalSteps) {
+      currentIndex++;
+      scrollStepper();
+    }
+  });
+
+  $leftArrow.on('click', function () {
+    if (currentIndex > 0) {
+      currentIndex--;
+      scrollStepper();
+    }
+  });
+
+  // ✅ Initialize on load
+  updateArrows();
+  updateConnectorPosition();
+});
+
+
+// ✅ Call once on page load
+$(document).ready(updateSteps);
+
+
+
+
+</script>
+
+
+
+</body>
+</html>
